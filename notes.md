@@ -298,3 +298,8 @@ Key lasting gotchas:
 
 PR (2026-10-01, merged): TcpMessageHandler IOException-wrapped reset + bare-LF tolerance (2 tests). PR (2026-10-02, merged): Retry named-pipe serializers (9 tests, `RetrySerializersTests.cs`).
 Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedded]` linked-source types — each consuming project compiles its own private copy, so they are NOT type-identical across assemblies even with `InternalsVisibleTo`. Use the reflection-based `Serialize`/`Deserialize` invocation pattern (`GetMethods(...).Single(...)`), not a shared generic helper typed on the embedded base class.
+
+## Run 2026-12-22 (run 51191371984)
+- Tasks: 2, 3, 7. Draft PR: branch test-assist/github-duration-format (GitHubActionsFailureDetails.FormatDuration tests). Dec 2026 monthly issue created.
+- Already covered, skip: RetryThresholdPolicy, ReportFileNameValidator, CrashDumpSequenceFileHandler, CrashDumpFileNameHelper, ExceptionExtensions, RunSettingsProviderHelper, DynamicExtensionJsonReader.
+- Microsoft.Testing.Extensions.UnitTests: TFMs net10.0/net11.0; unfiltered run got exit 137 in runner, use --filter.
