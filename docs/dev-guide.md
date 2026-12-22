@@ -207,6 +207,8 @@ For Linux and macOS:
 
 Note that `-test` allows to run the unit tests and `-integrationTest` allows to run the two kinds of integration tests. Acceptance integration tests require the NuGet packages to have been produced hence the `-pack` flag.
 
+On Linux and macOS, `./build.sh -test` only covers the projects listed in [`NonWindowsTests.slnf`](../NonWindowsTests.slnf), not every unit test project in the repository.
+
 ### Retained OpenTelemetry traces
 
 The Windows, Linux and macOS CI test jobs save existing MTP activities under
