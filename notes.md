@@ -303,3 +303,10 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - Tasks: 2, 3, 7. Draft PR: branch test-assist/github-duration-format (GitHubActionsFailureDetails.FormatDuration tests). Dec 2026 monthly issue created.
 - Already covered, skip: RetryThresholdPolicy, ReportFileNameValidator, CrashDumpSequenceFileHandler, CrashDumpFileNameHelper, ExceptionExtensions, RunSettingsProviderHelper, DynamicExtensionJsonReader.
 - Microsoft.Testing.Extensions.UnitTests: TFMs net10.0/net11.0; unfiltered run got exit 137 in runner, use --filter.
+
+## Run 2026-12-23 (run 51457794736)
+- Tasks 2, 3, 7. Draft PR: branch test-assist/github-summary-duration (GitHubActionsDurationFormatTests, 8 tests). Created Dec 2026 monthly issue.
+- On 12-23, the 12-22 PR and monthly issue were not found on GitHub; verify safe outputs landed before trusting this memory.
+- Already covered, skip: AnalyzerSeverityDecider (GlobalConfigGeneratorContinuationTests.cs).
+- Sandbox: set XDG_RUNTIME_DIR and NUGET_PACKAGES under /tmp/gh-aw/agent to build/test.
+- Next: Tasks 1, 4, 5, 6; candidates CombinatorialValuesUtilities, TestDataSourceUtilities, DynamicDataOperations.
