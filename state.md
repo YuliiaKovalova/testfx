@@ -182,3 +182,8 @@ No open perf-improver PRs or performance-labeled issues found in any of these ru
 - Tasks: 2, 4, 5, 6, 7. 0 open issues/PRs. Nightly perf #18-#20 succeeded (status only). No code change.
 - Commit diffs ed36a5a, f6c981c, 528bde9, 1ead04f blocked by integrity policy; not reviewed.
 - Monthly 2026-12 issue from 12-22 not found by list/search; requested a new one this run. Check for duplicates, record number.
+
+## Run 2026-12-24 Notes (run 51594894682)
+- Tasks 2,4,5,6,7. HEAD cac06e1 unchanged (nothing new to scan); no open perf-improver PRs or perf issues.
+- Perf timing nightly #21 (51524810038) Linux+Windows jobs succeeded; timing values not inspected.
+- BLOCKER: repo has_issues=false, so Monthly Activity issue cannot exist. Previous run 51344134822 safe_outputs job failed (log blocked by integrity policy; cause inferred). Do not request create_issue again unless has_issues becomes true.
