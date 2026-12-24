@@ -310,3 +310,9 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - Already covered, skip: AnalyzerSeverityDecider (GlobalConfigGeneratorContinuationTests.cs).
 - Sandbox: set XDG_RUNTIME_DIR and NUGET_PACKAGES under /tmp/gh-aw/agent to build/test.
 - Next: Tasks 1, 4, 5, 6; candidates CombinatorialValuesUtilities, TestDataSourceUtilities, DynamicDataOperations.
+
+## Run 2026-12-24 (run 51681783633)
+- Tasks 1, 3, 7. Draft PR requested: branch test-assist/summary-duration-format (GitHubActionsDurationFormattingTests, 6 rows; red/green verified). Monthly issue 2026-12 requested.
+- 12-22/12-23/12-24 all targeted GitHubActions FormatDuration: do NOT redo it, even if the PR is absent on GitHub.
+- MTP Extensions.UnitTests reference GitHubActionsReport via `extern alias ghactions`. `--filter "ClassName~X"` works; `--treenode-filter` does not.
+- Next: Tasks 2, 4, 5, 6.
