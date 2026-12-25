@@ -36,7 +36,7 @@ User test assembly
 | Component | Responsibility and boundary |
 | --- | --- |
 | [TestFramework](../../src/MSTest/TestFramework) | Public `Microsoft.VisualStudio.TestTools.UnitTesting` attributes, assertions, data-source contracts and test context abstraction; not the test scheduler. |
-| [TestFramework.Extensions](../../src/MSTest/TestFramework.Extensions) | Platform-specific additions, including UI test execution attributes. |
+| [MSTest.TestFramework.Extensions](../../src/MSTest/MSTest.TestFramework.Extensions) | Platform-specific additions, including UI test execution attributes. |
 | [MSTest.TestAdapter](../../src/MSTest/MSTest.TestAdapter) | Host registration, host-specific filters, discovery/result conversion, and the neutral `MSTestEngine` entry point. |
 | [MSTestAdapter.PlatformServices](../../src/MSTest/MSTestAdapter.PlatformServices) | Shared discovery/execution engine, reflection abstractions, settings, deployment, lifecycle, scheduling, output and context implementations; bundled with the adapter package. |
 | [MSTest.Analyzers](../../src/MSTest/MSTest.Analyzers) and [code fixes](../../src/MSTest/MSTest.Analyzers.CodeFixes) | Roslyn diagnostics and authoring assistance. Static diagnostics do not replace runtime validation or prove a test ran. |
