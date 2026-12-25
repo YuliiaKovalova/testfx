@@ -187,3 +187,9 @@ No open perf-improver PRs or performance-labeled issues found in any of these ru
 - Tasks 2,4,5,6,7. HEAD cac06e1 unchanged (nothing new to scan); no open perf-improver PRs or perf issues.
 - Perf timing nightly #21 (51524810038) Linux+Windows jobs succeeded; timing values not inspected.
 - BLOCKER: repo has_issues=false, so Monthly Activity issue cannot exist. Previous run 51344134822 safe_outputs job failed (log blocked by integrity policy; cause inferred). Do not request create_issue again unless has_issues becomes true.
+
+## Run 2026-12-25 Notes (run 51792483110)
+- Tasks 2, 4, 5, 6, 7 checked. HEAD cac06e1 unchanged; 0 open issues/PRs; no code change.
+- perf-timing-nightly #22 (51737933537) succeeded (status only, timings not inspected).
+- Re-verified has_issues=false: monthly activity issue still blocked; do not call create_issue.
+- global.json now pins SDK 12.0.100-alpha.1.26570.125; older SDK notes are stale (commands not re-validated).
