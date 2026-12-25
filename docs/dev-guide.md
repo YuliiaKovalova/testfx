@@ -207,6 +207,14 @@ For Linux and macOS:
 
 Note that `-test` allows to run the unit tests and `-integrationTest` allows to run the two kinds of integration tests. Acceptance integration tests require the NuGet packages to have been produced hence the `-pack` flag.
 
+On Linux and macOS, the default build only includes the projects listed in [`NonWindowsTests.slnf`](../NonWindowsTests.slnf), so `./build.sh -test` does not run every unit test project. To run a project that is not listed, invoke it directly with the repository-local SDK, for example:
+
+```shell
+.dotnet/dotnet run --project test/UnitTests/TestFramework.UnitTests -f net10.0
+```
+
+Some projects, such as the MSTest adapter unit tests, also target .NET Framework and fail to restore this way; run those on Windows.
+
 ### Retained OpenTelemetry traces
 
 The Windows, Linux and macOS CI test jobs save existing MTP activities under
