@@ -316,3 +316,8 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - 12-22/12-23/12-24 all targeted GitHubActions FormatDuration: do NOT redo it, even if the PR is absent on GitHub.
 - MTP Extensions.UnitTests reference GitHubActionsReport via `extern alias ghactions`. `--filter "ClassName~X"` works; `--treenode-filter` does not.
 - Next: Tasks 2, 4, 5, 6.
+
+## Run 2026-12-25 (run 51860329718)
+- Tasks 2, 7; no PR. No open issues/PRs (Tasks 4/5 idle). Requested Monthly Activity 2026-12 issue.
+- Already covered, skip: CombinatorialValuesUtilities, DynamicDataOperations, TrxMergeTool, CiRunSummaryAggregateReader history/dependency bounds.
+- Next: Tasks 6, 3.
