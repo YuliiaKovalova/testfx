@@ -321,3 +321,10 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - Tasks 2, 7; no PR. No open issues/PRs (Tasks 4/5 idle). Requested Monthly Activity 2026-12 issue.
 - Already covered, skip: CombinatorialValuesUtilities, DynamicDataOperations, TrxMergeTool, CiRunSummaryAggregateReader history/dependency bounds.
 - Next: Tasks 6, 3.
+
+## Run 2026-12-26 (run 52020977016)
+- Tasks 3, 7. Requested draft PR: branch test-assist/test-result-output-extensions (3 tests) and Monthly Activity 2026-12 issue; verify both landed.
+- Covered, skip: TestResultOutputExtensions.
+- PlatformServices.UnitTests on Linux: NU1201 (net462/net48); temporarily set TargetFrameworks=net10.0, then revert. Use --treenode-filter; --filter "ClassName~" is unsupported there.
+- GetAndClear{Output,Error,Trace} return "" (not null) once a capture builder exists.
+- Next: Tasks 6, 2.
