@@ -3,6 +3,7 @@
 
 using Microsoft.Testing.Platform.Extensions;
 using Microsoft.Testing.Platform.Helpers;
+using Microsoft.Testing.Platform.Resources;
 using Microsoft.Testing.Platform.UnitTests.Helpers;
 
 namespace Microsoft.Testing.Platform.UnitTests;
@@ -152,4 +153,32 @@ public sealed class ExtensionValidationHelperTests
 
         existing.ValidateUniqueExtension(newExtension, item => item.Ext);
     }
+
+    [TestMethod]
+    public void ValidateUniqueExtension_Selector_WithDuplicateUid_ErrorMessageListsOnlyConflictingExtensionTypesInRegistrationOrder()
+    {
+        List<(string Tag, IExtension Ext)> existing =
+        [
+            ("a", new FirstExtension("uid1")),
+            ("b", new UnrelatedExtension("uid2")),
+            ("c", new SecondExtension("uid1")),
+        ];
+        NewExtension newExtension = new("uid1");
+
+        InvalidOperationException ex = Assert.ThrowsExactly<InvalidOperationException>(
+            () => existing.ValidateUniqueExtension(newExtension, item => item.Ext));
+
+        string expectedTypes = $"'{typeof(FirstExtension)}', '{typeof(SecondExtension)}', '{typeof(NewExtension)}'";
+        Assert.AreEqual(
+            string.Format(CultureInfo.InvariantCulture, PlatformResources.GetResourceString("ExtensionWithSameUidAlreadyRegisteredErrorMessage"), "uid1", expectedTypes),
+            ex.Message);
+    }
+
+    private sealed class FirstExtension(string uid) : TestExtension(uid);
+
+    private sealed class SecondExtension(string uid) : TestExtension(uid);
+
+    private sealed class NewExtension(string uid) : TestExtension(uid);
+
+    private sealed class UnrelatedExtension(string uid) : TestExtension(uid);
 }
