@@ -328,3 +328,9 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - PlatformServices.UnitTests on Linux: NU1201 (net462/net48); temporarily set TargetFrameworks=net10.0, then revert. Use --treenode-filter; --filter "ClassName~" is unsupported there.
 - GetAndClear{Output,Error,Trace} return "" (not null) once a capture builder exists.
 - Next: Tasks 6, 2.
+
+## Run 2026-12-27 (run 52184142380)
+- Tasks 3, 7 (4/5 idle: no open PRs/issues). Requested draft PR: branch test-assist/extension-duplicate-uid-message and Monthly Activity 2026-12 issue; verify both landed (earlier requests are absent).
+- Covered, skip: ExtensionValidationHelper.
+- MTP UnitTests: `dotnet test` / `dotnet run` fail here; use build.sh -projects, then `.dotnet/dotnet <net10.0 dll> --filter "ClassName~X"`. No net9.0 output on Linux.
+- Next: Tasks 2, 6; candidates TrxReport request serializers, SummaryReporterHelpers.
