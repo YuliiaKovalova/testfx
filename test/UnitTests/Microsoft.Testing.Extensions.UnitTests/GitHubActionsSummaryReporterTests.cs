@@ -2491,6 +2491,14 @@ public sealed partial class GitHubActionsSummaryReporterTests
     }
 
     [TestMethod]
+    [DataRow("abcde", "abcde", DisplayName = "Exactly at the limit is kept")]
+    [DataRow("abcdef", "abcde\n[... truncated]", DisplayName = "One over the limit is clipped")]
+    [DataRow("ab\r\ncd", "ab\ncd", DisplayName = "CRLF counts as one character")]
+    [DataRow("abc\U0001F600e", "abc\U0001F600\n[... truncated]", DisplayName = "Surrogate pair ending at the limit is kept")]
+    public void Clip_CharacterLimit_ProducesExpectedText(string value, string expected)
+        => Assert.AreEqual(expected, GitHubActionsFailureDetails.Clip(value, maxLength: 5));
+
+    [TestMethod]
     public void AppendFailuresSection_ChargesTheBudgetInBytes_NotCharacters()
     {
         // The budget is denominated in UTF-8 bytes because that is what GitHub counts. Charging UTF-16 chars
