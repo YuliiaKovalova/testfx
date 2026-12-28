@@ -139,7 +139,7 @@ automation:
 - `src/MSTest/MSTestAdapter.PlatformServices/Discovery/AssemblyEnumeratorWrapper.cs` —
   the line-44 helper is annotated `// Copy from https://stackoverflow.com/a/15608028/...`;
   Stack Overflow snippets don't have a trackable upstream file.
-- `src/MSTest/TestFramework.Extensions/AppModel.cs` — only mentions
+- `src/MSTest/MSTestAdapter.PlatformServices/Services/AppModel.cs` — only mentions
   "WinUI source base" without a concrete upstream URL.
 - `src/Polyfills/HashHelpers.cs` — the upstream reference is to the
   `dotnet/coreclr#1830` pull request (now merged into `dotnet/runtime`), not a
