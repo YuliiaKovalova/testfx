@@ -334,3 +334,10 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - Covered, skip: ExtensionValidationHelper.
 - MTP UnitTests: `dotnet test` / `dotnet run` fail here; use build.sh -projects, then `.dotnet/dotnet <net10.0 dll> --filter "ClassName~X"`. No net9.0 output on Linux.
 - Next: Tasks 2, 6; candidates TrxReport request serializers, SummaryReporterHelpers.
+
+## Run 2026-12-28 (run 52403170996)
+- Tasks 2, 3, 7. Next: 6, 1.
+- PR requested: branch test-assist/github-clip-boundaries (GitHubActionsFailureDetails.Clip limit/CRLF/surrogate rows). Verify it exists next run.
+- Monthly Activity 2026-12 issue requested; verify it exists before creating another.
+- Gotcha: `--filter Name~X` misses DataRows with DisplayName; use FullyQualifiedName~X. Search whole large test files for existing coverage.
+- Backlog: TrxReport serializers round-trip tests.
