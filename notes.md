@@ -341,3 +341,9 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - Monthly Activity 2026-12 issue requested; verify it exists before creating another.
 - Gotcha: `--filter Name~X` misses DataRows with DisplayName; use FullyQualifiedName~X. Search whole large test files for existing coverage.
 - Backlog: TrxReport serializers round-trip tests.
+
+## Run 2026-12-29 (run 52631516354)
+- Tasks 2, 3, 7. TrxReport serializers are trivial field copies: skip.
+- 12-28 Clip PR never landed. Requested draft PR from test-assist/github-clip-exact-limits and "Monthly Activity 2026-12" issue (verify next run).
+- Clip exact limits/CRLF now covered; don't redo. 190/190 class tests passed (net10.0).
+- Next: Tasks 6, 1.
