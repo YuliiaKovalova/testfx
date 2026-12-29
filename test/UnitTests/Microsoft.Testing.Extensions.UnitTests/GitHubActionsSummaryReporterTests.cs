@@ -2890,6 +2890,13 @@ public sealed partial class GitHubActionsSummaryReporterTests
     }
 
     [TestMethod]
+    [DataRow("abcde", 5, 3, "abcde", DisplayName = "Length exactly at the limit")]
+    [DataRow("a\nb\nc", 100, 3, "a\nb\nc", DisplayName = "Row count exactly at the limit")]
+    [DataRow("a\r\nb\r\nc", 100, 3, "a\nb\nc", DisplayName = "CRLF counts as a single line break")]
+    public void Clip_ValueWithinLimits_IsNotMarkedTruncated(string value, int maxLength, int maxRows, string expected)
+        => Assert.AreEqual(expected, GitHubActionsFailureDetails.Clip(value, maxLength, maxRows));
+
+    [TestMethod]
     public void Clip_ShortOrEmptyValue_IsReturnedAsIsOrNull()
     {
         Assert.AreEqual("short", GitHubActionsFailureDetails.Clip("short", maxLength: 10));
