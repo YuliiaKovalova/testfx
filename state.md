@@ -208,3 +208,7 @@ No open perf-improver PRs or performance-labeled issues found in any of these ru
 - HEAD cac06e1 (same as previous runs); 0 open issues, 0 open PRs: Tasks 4/5 nothing to do; Task 2 no new code.
 - Task 6: perf-timing-nightly #25 (run 52238723313) success; conclusion only, timings not inspected.
 - Task 7 skipped: has_issues=false (re-verified 12-28). No code change.
+
+## Run 2026-12-29 Notes (run 52530958507)
+- HEAD cac06e1 (#12705) unchanged; 0 open issues/PRs; has_issues=false re-verified, so Task 7 skipped. Tasks 4/5: nothing to do.
+- Task 6: perf-timing-nightly #26 (run 52462764552) succeeded, incl. both comparison steps. Job logs are blocked by integrity policy, so timing/allocation values were NOT inspected (success alone does not rule out regressions). Do not work around.
