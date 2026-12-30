@@ -347,3 +347,10 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - 12-28 Clip PR never landed. Requested draft PR from test-assist/github-clip-exact-limits and "Monthly Activity 2026-12" issue (verify next run).
 - Clip exact limits/CRLF now covered; don't redo. 190/190 class tests passed (net10.0).
 - Next: Tasks 6, 1.
+
+## Run 2026-12-30 (run 52856935951)
+- Tasks 1, 3, 7. No issues/PRs existed at start (earlier requests never landed).
+- Requested draft PR test-assist/duration-formatter-zero-components and Monthly Activity 2026-12 issue (verify).
+- Covered, skip: HumanReadableDurationFormatter zero lower components (17/17 net10.0).
+- Build + filtered MTP UnitTests commands revalidated.
+- Next: Tasks 6, 2.
