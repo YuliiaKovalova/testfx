@@ -36,4 +36,24 @@ public sealed class HumanReadableDurationFormatterTests
     [TestMethod]
     public void Render_WhenDurationHasHours_FormatsDurationWithHours()
         => Assert.AreEqual("(1h 02m 03s)", HumanReadableDurationFormatter.Render(new TimeSpan(0, 1, 2, 3)));
+
+    [TestMethod]
+    public void Render_WhenDurationHasDaysAndZeroLowerComponents_KeepsEveryLowerComponent()
+        => Assert.AreEqual("(1d 00h 00m 00s)", HumanReadableDurationFormatter.Render(TimeSpan.FromDays(1)));
+
+    [TestMethod]
+    public void Render_WhenDurationHasDaysAndShowsMilliseconds_PadsEveryLowerComponent()
+        => Assert.AreEqual("(1d 00h 00m 05s 007ms)", HumanReadableDurationFormatter.Render(new TimeSpan(1, 0, 0, 5, 7), showMilliseconds: true));
+
+    [TestMethod]
+    [DataRow(1, 0, 7, "(1d 00h 00m 00s 007ms)")]
+    [DataRow(0, 2, 0, "(2h 00m 00s 000ms)")]
+    public void Append_WhenLowerComponentsAreZero_KeepsEveryLowerComponent(int days, int hours, int milliseconds, string expected)
+    {
+        var builder = new StringBuilder();
+
+        HumanReadableDurationFormatter.Append(builder, static (b, text) => b!.Append(text), new TimeSpan(days, hours, 0, 0, milliseconds));
+
+        Assert.AreEqual(expected, builder.ToString());
+    }
 }
