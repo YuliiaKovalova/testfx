@@ -8,39 +8,44 @@ namespace Microsoft.Testing.Platform.UnitTests;
 [TestClass]
 public sealed class SystemAsyncMonitorTests
 {
+    private static readonly TimeSpan CompletionLimit = TimeSpan.FromSeconds(30);
+
     public TestContext TestContext { get; set; }
 
     [TestMethod]
     public async Task AsyncMonitor_ShouldCorrectlyLock()
     {
-        var asyncSystemMonitor = (SystemAsyncMonitor)new SystemMonitorAsyncFactory().Create();
-        bool lockState = false;
-        List<Task> tasks = [];
-        var stopwatch = Stopwatch.StartNew();
-        for (int i = 0; i < 3; i++)
-        {
-            tasks.Add(Task.Run(TestLock, TestContext.CancellationToken));
-        }
+        using var monitor = (SystemAsyncMonitor)new SystemMonitorAsyncFactory().Create();
+        IDisposable first = await monitor.LockAsync(CompletionLimit);
 
-        await Task.WhenAll([.. tasks]);
+        Task<IDisposable> second = monitor.LockAsync(CompletionLimit);
+        Task<IDisposable> third = monitor.LockAsync(TestContext.CancellationToken);
+        Assert.IsFalse(second.IsCompleted);
+        Assert.IsFalse(third.IsCompleted);
 
-        Assert.IsGreaterThanOrEqualTo(2900, stopwatch.ElapsedMilliseconds);
+        first.Dispose();
 
-        async Task TestLock()
-        {
-            using (await asyncSystemMonitor.LockAsync(TimeSpan.FromSeconds(60)))
-            {
-                if (lockState)
-                {
-                    throw new InvalidOperationException("Expected lock state false");
-                }
+        // SemaphoreSlim does not guarantee which pending waiter is released first.
+        Task any = Task.WhenAny(second, third);
+        await any.TimeoutAfterAsync(CompletionLimit);
+        Task<IDisposable> winner = second.IsCompleted ? second : third;
+        Task<IDisposable> loser = winner == second ? third : second;
+        Assert.IsFalse(loser.IsCompleted, "Only one waiter can own the lock.");
 
-                lockState = true;
-                await Task.Delay(1000, TestContext.CancellationToken);
-                lockState = false;
-            }
-        }
+        (await winner).Dispose();
+        await loser.TimeoutAfterAsync(CompletionLimit);
+        (await loser).Dispose();
+    }
 
-        asyncSystemMonitor.Dispose();
+    [TestMethod]
+    public async Task LockAsync_WhenTimeoutExpires_ThrowsWithoutReleasingTheOwnersLock()
+    {
+        using var monitor = (SystemAsyncMonitor)new SystemMonitorAsyncFactory().Create();
+        using IDisposable owner = await monitor.LockAsync(CompletionLimit);
+
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => monitor.LockAsync(TimeSpan.Zero));
+
+        Task<IDisposable> next = monitor.LockAsync(TestContext.CancellationToken);
+        Assert.IsFalse(next.IsCompleted);
     }
 }
