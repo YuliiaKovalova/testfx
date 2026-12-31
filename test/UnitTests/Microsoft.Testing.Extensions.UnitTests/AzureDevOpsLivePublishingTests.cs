@@ -1364,6 +1364,9 @@ public sealed class AzureDevOpsLivePublishingTests
     [DataRow(75L * 1024 * 1024, false)]
     public async Task AzureDevOpsTestResultsClient_AttachmentAtOrBelowSizeLimitIsUploaded(long size, bool runAttachment)
     {
+        // Reclaim the previous row's large buffers so that rows do not accumulate toward the host memory limit.
+        GC.Collect();
+
         using TestDirectory directory = CreateTestDirectory();
         string path = Path.Combine(directory.Path, "accepted.coverage");
         using (FileStream file = File.OpenWrite(path))
