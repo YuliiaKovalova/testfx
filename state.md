@@ -222,3 +222,9 @@ No open perf-improver PRs or performance-labeled issues found in any of these ru
 - HEAD cac06e1 unchanged: no new code for Task 2. 0 open issues/PRs (Tasks 4/5 idle).
 - Task 6: perf-timing-nightly #28 (run 52914358378) success; timings not inspected.
 - Task 7 skipped: has_issues=false (re-verified).
+
+## Run 2027-01-01 Notes (run 53145170042)
+- HEAD cac06e1 unchanged: no new code for Task 2. 0 open issues/PRs (Tasks 4/5 idle).
+- Task 6: perf-timing-nightly #29 (run 53099377135) success; timings not inspected.
+- Task 7 skipped: relies on earlier has_issues=false checks (not re-verified today).
+- Task 1 not run: no cache directory explicitly provisioned for builds; SDK 12 commands remain unvalidated.
