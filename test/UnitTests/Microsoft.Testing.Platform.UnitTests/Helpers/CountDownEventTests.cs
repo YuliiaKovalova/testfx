@@ -16,40 +16,42 @@ public sealed class CountDownEventTests
     [TestMethod]
     public async Task CountDownEvent_WaitAsync_Succeeded()
     {
-        CountdownEvent countdownEvent = new(3);
-        Task<bool> waiter1 = Task.Run(() => countdownEvent.WaitAsync(CancellationToken.None));
-        Task<bool> waiter2 = Task.Run(() => countdownEvent.WaitAsync(CancellationToken.None));
+        using CountdownEvent countdownEvent = new(3);
+        Task<bool> waiter1 = countdownEvent.WaitAsync(CancellationToken.None);
+        Task<bool> waiter2 = countdownEvent.WaitAsync(CancellationToken.None);
 
-        await Task.Delay(500, TestContext.CancellationToken);
+        Assert.IsFalse(waiter1.IsCompleted);
+        Assert.IsFalse(waiter2.IsCompleted);
         countdownEvent.Signal();
-        await Task.Delay(500, TestContext.CancellationToken);
         countdownEvent.Signal();
-        await Task.Delay(500, TestContext.CancellationToken);
+        Assert.IsFalse(waiter1.IsCompleted, "A partial countdown cannot complete the wait.");
+        Assert.IsFalse(waiter2.IsCompleted, "A partial countdown cannot complete the wait.");
         countdownEvent.Signal();
 
-        await waiter1.TimeoutAfterAsync(TimeSpan.FromSeconds(30));
+        await waiter1.TimeoutAfterAsync(CompletionLimit);
         Assert.IsTrue(await waiter1);
-        await waiter2.TimeoutAfterAsync(TimeSpan.FromSeconds(30));
+        await waiter2.TimeoutAfterAsync(CompletionLimit);
         Assert.IsTrue(await waiter2);
 
-        waiter1 = Task.Run(() => countdownEvent.WaitAsync(CancellationToken.None));
-        await waiter1.TimeoutAfterAsync(TimeSpan.FromSeconds(30));
-        Assert.IsTrue(await waiter1);
+        Task<bool> lateWaiter = countdownEvent.WaitAsync(CancellationToken.None);
+        await lateWaiter.TimeoutAfterAsync(CompletionLimit);
+        Assert.IsTrue(await lateWaiter);
     }
 
     [TestMethod]
     public async Task CountDownEvent_WaitAsyncCanceled_Succeeded()
     {
-        CountdownEvent countdownEvent = new(1);
-        CancellationTokenSource cts = new();
-        CancellationToken cancelToken = cts.Token;
-        Task<bool> waiter = Task.Run(() => countdownEvent.WaitAsync(cancelToken), cancelToken);
+        using CountdownEvent countdownEvent = new(1);
+        using CancellationTokenSource cts = new();
+        Task<bool> waiter = countdownEvent.WaitAsync(cts.Token);
+        Assert.IsFalse(waiter.IsCompleted);
+
 #if NETCOREAPP
         await cts.CancelAsync();
 #else
         cts.Cancel();
 #endif
-        await Assert.ThrowsAsync<OperationCanceledException>(async () => await waiter);
+        await Assert.ThrowsAsync<OperationCanceledException>(() => waiter.TimeoutAfterAsync(CompletionLimit));
     }
 
     [TestMethod]
