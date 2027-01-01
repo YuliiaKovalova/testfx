@@ -361,3 +361,9 @@ Key lasting gotcha: `NamedPipeSerializer<T>`/`INamedPipeSerializer` are `[Embedd
 - Covered, skip: SystemAsyncMonitor, TestDataSourceUtilities, StringEscapeHelper. No hard-coded duration regexes found.
 - Gotcha: breaking AsyncMonitor release also hangs the MTP test host (TerminalOutputDevice uses it).
 - Backlog: CountDownEvent_WaitAsync_Succeeded delays. Next: Tasks 3, 1.
+
+## Run 2027-01-01 (run 53212354662)
+- Tasks 3, 7. No PRs/issues existed at start (earlier requests never landed).
+- Requested draft PR test-assist/countdown-event-pending-waits and "Monthly Activity 2027-01" issue (verify).
+- Covered, skip: CountDownEventExtensions cancel/infinite-wait (6/6 net10.0).
+- Backlog: none queued. Next: Tasks 2, 1.
